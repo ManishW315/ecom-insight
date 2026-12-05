@@ -1,0 +1,16 @@
+repos:
+  - repo: local
+    hooks:
+      - id: format
+        name: Format code
+        entry: make
+        args: [format]
+        language: system
+        types: [python]
+
+      - id: lint
+        name: Lint code
+        entry: make
+        args: [lint]
+        language: system
+        types: [python]
