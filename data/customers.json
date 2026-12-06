@@ -1,0 +1,62 @@
+[
+    {
+        "customer_id": "ccfda856-5732-47aa-9aa4-ae80f91d901e",
+        "first_name": "Daksh",
+        "last_name": "Chand",
+        "email": "daksh.chand.1524493909@example.com",
+        "phone": "+91-2668587840",
+        "status": "ACTIVE",
+        "created_at": "2026-12-06T16:30:42.554510Z",
+        "updated_at": "2026-12-06T16:30:42.554512Z"
+    },
+    {
+        "customer_id": "dd61b1a9-adf4-4e53-bfac-1a95bd22ff15",
+        "first_name": "Yashvi",
+        "last_name": "Uppal",
+        "email": "yashvi.uppal.5882768595@example.com",
+        "phone": "+91-5726783747",
+        "status": "INACTIVE",
+        "created_at": "2026-12-06T17:03:58.742437Z",
+        "updated_at": "2026-12-06T17:03:58.742438Z"
+    },
+    {
+        "customer_id": "470ebdce-2a64-4db9-aa2a-98df401e24eb",
+        "first_name": "Niharika",
+        "last_name": "Muni",
+        "email": "niharika.muni.3785915031@example.com",
+        "phone": "+91-0904931824",
+        "status": "ACTIVE",
+        "created_at": "2026-12-06T17:03:58.750678Z",
+        "updated_at": "2026-12-06T17:03:58.750680Z"
+    },
+    {
+        "customer_id": "5c2b58fe-67b9-45c0-a382-ee82b5a8f9dd",
+        "first_name": "Aadhya",
+        "last_name": "Datta",
+        "email": "aadhya.datta.2280690320@example.com",
+        "phone": "+91-0591457047",
+        "status": "ACTIVE",
+        "created_at": "2026-12-06T17:03:58.750869Z",
+        "updated_at": "2026-12-06T17:03:58.750870Z"
+    },
+    {
+        "customer_id": "617012ad-2f6c-41a6-8396-adca8e61eeab",
+        "first_name": "Maanas",
+        "last_name": "Om",
+        "email": "maanas.om.4496082040@example.com",
+        "phone": "+91-2221738033",
+        "status": "INACTIVE",
+        "created_at": "2026-12-06T17:03:58.755125Z",
+        "updated_at": "2026-12-06T17:03:58.755127Z"
+    },
+    {
+        "customer_id": "e2b9f326-5e75-4321-bc8b-58c60f9b7881",
+        "first_name": "Yauvani",
+        "last_name": "Chahal",
+        "email": "yauvani.chahal.3110231308@example.com",
+        "phone": "+91-7748633668",
+        "status": "ACTIVE",
+        "created_at": "2026-12-06T17:03:58.755397Z",
+        "updated_at": "2026-12-06T17:03:58.755398Z"
+    }
+]

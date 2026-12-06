@@ -21,6 +21,10 @@ format:
 fix:
 	uv run ruff check . --fix
 
+# Automatically fix lint issues
+unsafe_fix:
+	uv run ruff check . --fix --unsafe-fixes
+
 # Check lint issues
 lint:
 	uv run ruff check .

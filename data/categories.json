@@ -1,0 +1,27 @@
+[
+    {
+        "category_id": "15b1401f-b722-485b-94b3-6a88a7a97316",
+        "category_name": "Electronics",
+        "description": "Products belonging to the Electronics category."
+    },
+    {
+        "category_id": "54196583-737e-4ce0-994f-4a6c7f6efd34",
+        "category_name": "Fashion",
+        "description": "Products belonging to the Fashion category."
+    },
+    {
+        "category_id": "8678bc9b-552f-4ccf-9cb1-1e07ed5cb927",
+        "category_name": "Books",
+        "description": "Products belonging to the Books category."
+    },
+    {
+        "category_id": "3f8e9513-445c-4420-925a-b514ee6c6d84",
+        "category_name": "Home & Kitchen",
+        "description": "Products belonging to the Home & Kitchen category."
+    },
+    {
+        "category_id": "fbc61dfa-42aa-44fe-b3b1-36023967bd05",
+        "category_name": "Sports",
+        "description": "Products belonging to the Sports category."
+    }
+]

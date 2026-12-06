@@ -1,5 +1,5 @@
 from decimal import Decimal
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from faker import Faker
 
@@ -20,9 +20,8 @@ class ProductGenerator:
             self.fake.seed_instance(seed)
 
     def generate_product(self) -> ProductPayload:
-        product_id = uuid4()
 
-        sku = f"SKU-{product_id.hex[:3].upper()}-{product_id.hex[3:5].upper()}-{product_id.hex[5:9].upper()}"
+        sku = self.fake.bothify("SKU-??#-??-####.upper()}")
         self.category_name = self.fake.random_element(list(PRODUCT_CATALOG))
         product_name = self.fake.random_element(PRODUCT_CATALOG[self.category_name])
         current_price = self.fake.pydecimal(

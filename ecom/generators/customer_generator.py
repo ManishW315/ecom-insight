@@ -1,5 +1,5 @@
 import re
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from faker import Faker
 
@@ -25,23 +25,22 @@ class CustomerGenerator:
         self,
         first_name: str,
         last_name: str,
-        customer_id: UUID,
+        rng: UUID,
     ) -> str:
         first = re.sub(r"[^a-z0-9]", "", first_name.lower())
         last = re.sub(r"[^a-z0-9]", "", last_name.lower())
 
-        return f"{first}.{last}.{customer_id.hex[:12]}@example.com"
+        return f"{first}.{last}.{rng}@example.com"
 
     def generate_customer(self) -> CustomerPayload:
         first_name = self.fake.first_name()
         last_name = self.fake.last_name()
-        customer_id = uuid4()
+        rng = self.fake.numerify("##########")
 
         return CustomerPayload(
-            customer_id=customer_id,
             first_name=first_name,
             last_name=last_name,
-            email=self._generate_email(first_name, last_name, customer_id),
+            email=self._generate_email(first_name, last_name, rng),
             phone=self.fake.numerify("+91-##########"),
             status=self.fake.random_element(list(CustomerStatus)),
         )
