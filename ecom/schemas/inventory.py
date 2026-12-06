@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 from enum import StrEnum
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
@@ -16,7 +16,7 @@ class WarehousePayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    warehouse_id: UUID = Field(description="Unique identifier for the warehouse")
+    warehouse_id: UUID = Field(description="Unique identifier for the warehouse", default_factory=uuid4)
     warehouse_name: str = Field(min_length=1, max_length=255)
     city: str = Field(min_length=1, max_length=100)
     state: str = Field(min_length=1, max_length=100)
@@ -28,7 +28,7 @@ class InventoryPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    inventory_id: UUID = Field(description="Unique identifier for the inventory record")
+    inventory_id: UUID = Field(description="Unique identifier for the inventory record", default_factory=uuid4)
     product_id: UUID = Field(description="Unique identifier for the product")
     warehouse_id: UUID = Field(description="Unique identifier for the warehouse")
     available_quantity: int = Field(description="Units available for customers to purchase.", ge=0)
@@ -40,7 +40,7 @@ class InventoryMovementPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    movement_id: UUID = Field(description="Unique identifier for the inventory movement")
+    movement_id: UUID = Field(description="Unique identifier for the inventory movement", default_factory=uuid4)
     product_id: UUID = Field(description="Unique identifier for the product")
     warehouse_id: UUID = Field(description="Unique identifier for the warehouse")
     movement_type: MovementType

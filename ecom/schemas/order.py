@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from decimal import Decimal
 from enum import StrEnum
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
@@ -26,7 +26,7 @@ class OrderPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    order_id: UUID = Field(description="Unique identifier for the order")
+    order_id: UUID = Field(description="Unique identifier for the order", default_factory=uuid4)
     customer_id: UUID = Field(description="Unique identifier for the customer")
     order_time: AwareDatetime = Field(default_factory=lambda: datetime.now(UTC))
     order_status: OrderStatus = OrderStatus.PENDING
@@ -39,7 +39,7 @@ class OrderItemPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    order_item_id: UUID = Field(description="Unique identifier for the order item")
+    order_item_id: UUID = Field(description="Unique identifier for the order item", default_factory=uuid4)
     order_id: UUID = Field(description="Unique identifier for the order")
     product_id: UUID = Field(description="Unique identifier for the product")
     quantity: int = Field(ge=1, le=1000)

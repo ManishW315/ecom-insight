@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 from enum import StrEnum
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, EmailStr, Field
 
@@ -22,7 +22,7 @@ class CustomerPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    customer_id: UUID = Field(description="Unique identifier for the customer")
+    customer_id: UUID = Field(description="Unique identifier for the customer", default_factory=uuid4)
     first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
     email: EmailStr
@@ -37,7 +37,7 @@ class CustomerAddressPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    address_id: UUID = Field(description="Unique identifier for the address")
+    address_id: UUID = Field(description="Unique identifier for the address", default_factory=uuid4)
     customer_id: UUID = Field(description="Unique identifier for the customer")
     address_type: AddressType
     address_line1: str = Field(min_length=1, max_length=255)

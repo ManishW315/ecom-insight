@@ -1,5 +1,5 @@
 from enum import StrEnum
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
@@ -16,7 +16,7 @@ class ShipmentPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    shipment_id: UUID = Field(description="Unique identifier for the shipment")
+    shipment_id: UUID = Field(description="Unique identifier for the shipment", default_factory=uuid4)
     order_id: UUID = Field(description="Unique identifier for the order")
     carrier: str = Field(description="Name of the logistics or courier company responsible for delivering the shipment", min_length=1, max_length=100)
     tracking_number: str | None = Field(
@@ -58,7 +58,7 @@ class ShipmentItemPayload(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    shipment_item_id: UUID = Field(description="Unique identifier for the shipment item")
+    shipment_item_id: UUID = Field(description="Unique identifier for the shipment item", default_factory=uuid4)
     shipment_id: UUID = Field(description="Unique identifier for the shipment")
     order_item_id: UUID = Field(description="Unique identifier for the order item")
     shipped_quantity: int = Field(ge=1, le=1000)
