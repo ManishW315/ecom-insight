@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 
 from ecom.config.settings import ENTITY_MODELS
 from ecom.generators.event_generator import EventGenerator
+from ecom.producers.kafka_producer import KafkaProducer
 
 # Load .env during local development.
 # Lambda will use its configured environment variables.
@@ -123,9 +124,11 @@ def lambda_handler(event, context):
     logger.info("Generated %s events.", len(generated_events))
 
     # 5. Export updated generator state.
-    updated_state = generator.export_state()
+    kafka = KafkaProducer()
+    delivered_count = kafka.publish_events(generated_events)
 
     # 6. Persist updated state to S3.
+    updated_state = generator.export_state()
     save_generator_state(updated_state)
 
     # 7. Return execution summary.
@@ -140,5 +143,12 @@ def lambda_handler(event, context):
 
     return {
         "statusCode": 200,
-        "body": json.dumps({"message": "Events generated successfully.", "event_count": len(generated_events), "event_types": event_types}),
+        "body": json.dumps(
+            {
+                "message": "Events generated and published successfully.",
+                "event_count": len(generated_events),
+                "delivered_count": delivered_count,
+                "event_types": event_types,
+            }
+        ),
     }
