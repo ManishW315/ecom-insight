@@ -13,7 +13,6 @@ For reuse across Lambda cold starts, serialize the state with
 Durable storage and concurrency control belong to the orchestration layer.
 """
 
-import json
 from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
@@ -21,7 +20,6 @@ from uuid import UUID
 from faker import Faker
 from pydantic import BaseModel
 
-from ecom.config.settings import ENTITY_MODELS, SYNTHETIC_DIMENSION_DATA_PATH
 from ecom.generators.customer_generator import CustomerGenerator
 from ecom.generators.inventory_generator import InventoryGenerator
 from ecom.generators.order_generator import OrderGenerator
@@ -239,6 +237,14 @@ class EventGenerator:
                 str(c.first_name) + str(c.last_name) + str(c.email) + str(c.phone) for c in self.customers
             ]:
                 self.customers.append(customer)
+                events.append(
+                    self._build_event(
+                        EventType.CUSTOMER_CREATED,
+                        customer.customer_id,
+                        customer,
+                        customer.created_at,
+                    ),
+                )
                 if str(address.customer_id) + str(address.address_type) + str(address.address_line1) + str(address.city) + str(
                     address.postal_code
                 ) not in [
@@ -246,23 +252,14 @@ class EventGenerator:
                     for a in self.customer_addresses
                 ]:
                     self.customer_addresses.append(address)
-
-            events.extend(
-                [
-                    self._build_event(
-                        EventType.CUSTOMER_CREATED,
-                        customer.customer_id,
-                        customer,
-                        customer.created_at,
-                    ),
-                    self._build_event(
-                        EventType.CUSTOMER_ADDRESS_CREATED,
-                        address.address_id,
-                        address,
-                        event_time,
-                    ),
-                ]
-            )
+                    events.append(
+                        self._build_event(
+                            EventType.CUSTOMER_ADDRESS_CREATED,
+                            address.address_id,
+                            address,
+                            event_time,
+                        ),
+                    )
 
         return events
 
@@ -578,49 +575,56 @@ class EventGenerator:
         }
 
 
-if __name__ == "__main__":
-    entity_data = {}
+# if __name__ == "__main__":
+#     entity_data = {}
 
-    for entity, model in ENTITY_MODELS.items():
-        file_path = SYNTHETIC_DIMENSION_DATA_PATH / f"{entity}.json"
-        if file_path.exists() and file_path.stat().st_size > 0:
-            with file_path.open("r", encoding="utf-8") as file:
-                data = json.load(file)
+#     for entity, model in ENTITY_MODELS.items():
+#         SYNTHETIC_DIMENSION_DATA_PATH.mkdir(parents=True, exist_ok=True)
+#         file_path = SYNTHETIC_DIMENSION_DATA_PATH / f"{entity}.json"
 
-            if entity == "inventory":
-                entity_data[entity] = {k: model.model_validate(v) for k, v in data.items()}
-            else:
-                d = data
-                if isinstance(d, list):
-                    entity_data[entity] = [model.model_validate(record) for record in d]
-                else:
-                    entity_data[entity] = model.model_validate(data)
+#         if file_path.exists() and file_path.stat().st_size > 0:
+#             with file_path.open("r", encoding="utf-8") as file:
+#                 data = json.load(file)
 
-    generator = EventGenerator(
-        seed=42,
-        customers=entity_data.get("customers", None),
-        customer_addresses=entity_data.get("customer_addresses", None),
-        products=entity_data.get("products", None),
-        categories=entity_data.get("categories", None),
-        product_categories=entity_data.get("product_categories", None),
-        warehouse=entity_data.get("warehouse", None),
-        inventory_by_product=entity_data.get("inventory", None),
-    )
+#             if entity == "inventory":
+#                 entity_data[entity] = {k: model.model_validate(v) for k, v in data.items()}
+#             else:
+#                 d = data
+#                 if isinstance(d, list):
+#                     entity_data[entity] = [model.model_validate(record) for record in d]
+#                 else:
+#                     entity_data[entity] = model.model_validate(data)
 
-    for _batch_number in range(1, 2):
-        batch = generator.generate_batch(
-            customer_count=1,
-            product_count=1,  # Used only for the first batch.
-            order_count=1,
-            payment_success_rate=0.9,
-        )
-        # print(f"\nBatch {batch_number}: {len(batch)} events")
-        # for generated_event in batch:
-        #     print(generated_event.model_dump(mode="json"))
+#     generator = EventGenerator(
+#         seed=42,
+#         customers=entity_data.get("customers", None),
+#         customer_addresses=entity_data.get("customer_addresses", None),
+#         products=entity_data.get("products", None),
+#         categories=entity_data.get("categories", None),
+#         product_categories=entity_data.get("product_categories", None),
+#         warehouse=entity_data.get("warehouse", None),
+#         inventory_by_product=entity_data.get("inventory", None),
+#     )
 
-        state = generator.export_state()
+#     events_data_path = SYNTHETIC_DIMENSION_DATA_PATH / f"events.json"
+#     events_data = []
+#     if events_data_path.exists() and events_data_path.stat().st_size > 0:
+#         with open(events_data_path, "r", encoding="utf-8") as f:
+#             events_data = json.load(f)
+#     for _batch_number in range(1, 2):
+#         batch = generator.generate_batch(
+#             customer_count=1,
+#             product_count=1,  # Used only for the first batch.
+#             order_count=1,
+#             payment_success_rate=0.9,
+#         )
+#         events_data.extend([b.model_dump(mode="json") for b in batch])
 
-        SYNTHETIC_DIMENSION_DATA_PATH.mkdir(exist_ok=True)
-        for k in state.keys():
-            with open(SYNTHETIC_DIMENSION_DATA_PATH / f"{k}.json", "w", encoding="utf-8") as file:
-                json.dump(state[k], file, indent=4, ensure_ascii=False)
+#         with open(events_data_path, "w", encoding="utf-8") as file:
+#             json.dump(events_data, file, indent=4, ensure_ascii=False)
+
+#         state = generator.export_state()
+
+#         for k in state.keys():
+#             with open(SYNTHETIC_DIMENSION_DATA_PATH / f"{k}.json", "w", encoding="utf-8") as file:
+#                 json.dump(state[k], file, indent=4, ensure_ascii=False)

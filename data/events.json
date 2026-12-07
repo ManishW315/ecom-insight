@@ -1,0 +1,222 @@
+[
+    {
+        "event_id": "8c54be11-9689-4185-bae4-9fbad7cae648",
+        "event_type": "ORDER_CREATED",
+        "event_time": "2026-12-07T02:09:45.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+        "payload": {
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "customer_id": "d97ea4ef-0ae4-4a43-96cc-a76c22575535",
+            "order_time": "2026-12-07T02:09:45.213588Z",
+            "order_status": "PENDING",
+            "total_amount": "596712.08",
+            "currency": "INR"
+        }
+    },
+    {
+        "event_id": "5f7afe8f-f054-4e77-aef8-5e1c29465e63",
+        "event_type": "ORDER_ITEM_CREATED",
+        "event_time": "2026-12-07T02:09:45.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "158187cb-205a-4d66-80dd-bae7570765c1",
+        "payload": {
+            "order_item_id": "158187cb-205a-4d66-80dd-bae7570765c1",
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "product_id": "d43c3906-482b-4866-82a4-19bcd796edc5",
+            "quantity": 8,
+            "unit_price": "74589.01",
+            "line_amount": "596712.08"
+        }
+    },
+    {
+        "event_id": "49783659-fa94-4253-8182-b36724fb6d02",
+        "event_type": "PAYMENT_INITIATED",
+        "event_time": "2026-12-07T02:09:46.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "4fe959c1-48e7-442d-9e9f-425398f09e3b",
+        "payload": {
+            "payment_id": "4fe959c1-48e7-442d-9e9f-425398f09e3b",
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "payment_method": "CREDIT_CARD",
+            "amount": "596712.08",
+            "payment_status": "INITIATED",
+            "payment_time": "2026-12-07T02:09:46.213058Z"
+        }
+    },
+    {
+        "event_id": "e30e9b90-0c07-4b84-aca9-b6c2e4bf5e19",
+        "event_type": "PAYMENT_SUCCESS",
+        "event_time": "2026-12-07T02:09:47.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "4fe959c1-48e7-442d-9e9f-425398f09e3b",
+        "payload": {
+            "payment_id": "4fe959c1-48e7-442d-9e9f-425398f09e3b",
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "payment_method": "CREDIT_CARD",
+            "amount": "596712.08",
+            "payment_status": "SUCCESS",
+            "payment_time": "2026-12-07T02:09:46.213058Z"
+        }
+    },
+    {
+        "event_id": "3f70b624-d934-4ef7-9de2-86a07b93dfb9",
+        "event_type": "ORDER_UPDATED",
+        "event_time": "2026-12-07T02:09:48.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+        "payload": {
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "customer_id": "d97ea4ef-0ae4-4a43-96cc-a76c22575535",
+            "order_time": "2026-12-07T02:09:45.213588Z",
+            "order_status": "CONFIRMED",
+            "total_amount": "596712.08",
+            "currency": "INR"
+        }
+    },
+    {
+        "event_id": "239999c2-386c-40c2-bbe5-a87346e5c56b",
+        "event_type": "INVENTORY_UPDATED",
+        "event_time": "2026-12-07T02:09:49.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "7b6c0a71-db53-4580-9d4b-5f488b45e96e",
+        "payload": {
+            "inventory_id": "7b6c0a71-db53-4580-9d4b-5f488b45e96e",
+            "product_id": "d43c3906-482b-4866-82a4-19bcd796edc5",
+            "warehouse_id": "de2a80f6-e1e8-41ec-974a-6b61042acbb8",
+            "available_quantity": 376,
+            "reserved_quantity": 8
+        }
+    },
+    {
+        "event_id": "23f3a672-817d-49ec-9c91-6c8c629d8f80",
+        "event_type": "SHIPMENT_CREATED",
+        "event_time": "2026-12-07T02:14:47.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "3f901502-5fce-417e-9705-336e30e6a124",
+        "payload": {
+            "shipment_id": "3f901502-5fce-417e-9705-336e30e6a124",
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "carrier": "India Post",
+            "tracking_number": null,
+            "shipment_status": "PENDING",
+            "shipped_at": null,
+            "delivered_at": null
+        }
+    },
+    {
+        "event_id": "552824c6-02f8-4485-8603-c1246f2ab692",
+        "event_type": "SHIPMENT_ITEM_CREATED",
+        "event_time": "2026-12-07T02:14:48.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "8855c8d1-80a0-413c-a2e1-09f990ec9f2e",
+        "payload": {
+            "shipment_item_id": "8855c8d1-80a0-413c-a2e1-09f990ec9f2e",
+            "shipment_id": "3f901502-5fce-417e-9705-336e30e6a124",
+            "order_item_id": "158187cb-205a-4d66-80dd-bae7570765c1",
+            "shipped_quantity": 8
+        }
+    },
+    {
+        "event_id": "0ae865e6-fb42-4844-a59d-935587c69e60",
+        "event_type": "SHIPMENT_SHIPPED",
+        "event_time": "2026-12-07T03:14:47.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "3f901502-5fce-417e-9705-336e30e6a124",
+        "payload": {
+            "shipment_id": "3f901502-5fce-417e-9705-336e30e6a124",
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "carrier": "India Post",
+            "tracking_number": "ZQ5288483622",
+            "shipment_status": "SHIPPED",
+            "shipped_at": "2026-12-07T03:14:47.213058Z",
+            "delivered_at": null
+        }
+    },
+    {
+        "event_id": "92f15582-5c07-4374-b29c-aae12fd88d76",
+        "event_type": "ORDER_UPDATED",
+        "event_time": "2026-12-07T03:14:47.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+        "payload": {
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "customer_id": "d97ea4ef-0ae4-4a43-96cc-a76c22575535",
+            "order_time": "2026-12-07T02:09:45.213588Z",
+            "order_status": "SHIPPED",
+            "total_amount": "596712.08",
+            "currency": "INR"
+        }
+    },
+    {
+        "event_id": "fb212d31-e575-400d-bb96-2103f4899228",
+        "event_type": "SHIPMENT_DELIVERED",
+        "event_time": "2026-12-08T02:14:47.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "3f901502-5fce-417e-9705-336e30e6a124",
+        "payload": {
+            "shipment_id": "3f901502-5fce-417e-9705-336e30e6a124",
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "carrier": "India Post",
+            "tracking_number": "ZQ5288483622",
+            "shipment_status": "DELIVERED",
+            "shipped_at": "2026-12-07T03:14:47.213058Z",
+            "delivered_at": "2026-12-08T02:14:47.213058Z"
+        }
+    },
+    {
+        "event_id": "260b578b-3185-473c-b5af-afb03fc7ddf4",
+        "event_type": "ORDER_UPDATED",
+        "event_time": "2026-12-08T02:14:47.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+        "payload": {
+            "order_id": "27f6cfc6-0269-4fa8-8cc0-c10b04a0f9b9",
+            "customer_id": "d97ea4ef-0ae4-4a43-96cc-a76c22575535",
+            "order_time": "2026-12-07T02:09:45.213588Z",
+            "order_status": "DELIVERED",
+            "total_amount": "596712.08",
+            "currency": "INR"
+        }
+    },
+    {
+        "event_id": "0d0dbe47-ea5b-4434-8cef-047bc63a4d0e",
+        "event_type": "INVENTORY_UPDATED",
+        "event_time": "2026-12-08T02:14:47.213058Z",
+        "event_version": 1,
+        "schema_version": "1.0",
+        "producer": "ecom-event-generator",
+        "entity_id": "7b6c0a71-db53-4580-9d4b-5f488b45e96e",
+        "payload": {
+            "inventory_id": "7b6c0a71-db53-4580-9d4b-5f488b45e96e",
+            "product_id": "d43c3906-482b-4866-82a4-19bcd796edc5",
+            "warehouse_id": "de2a80f6-e1e8-41ec-974a-6b61042acbb8",
+            "available_quantity": 376,
+            "reserved_quantity": 0
+        }
+    }
+]

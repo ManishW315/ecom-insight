@@ -1,12 +1,12 @@
 [
     {
-        "customer_id": "db17738a-b166-458f-b65b-c56b5059cd0f",
+        "customer_id": "d97ea4ef-0ae4-4a43-96cc-a76c22575535",
         "first_name": "Balvan",
         "last_name": "Mangal",
         "email": "balvan.mangal.2751797908@example.com",
         "phone": "+91-6959866201",
         "status": "ACTIVE",
-        "created_at": "2026-12-07T01:28:46.214362Z",
-        "updated_at": "2026-12-07T01:28:46.214364Z"
+        "created_at": "2026-12-07T01:48:51.817663Z",
+        "updated_at": "2026-12-07T01:48:51.817665Z"
     }
 ]
