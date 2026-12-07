@@ -96,6 +96,8 @@ class EventGenerator:
         self.product_categories = list(product_categories or [])
         self.warehouse = warehouse
         self.inventory_by_product = dict(inventory_by_product or {})
+        # Product ID typed to UUID
+        self.inventory_by_product = {UUID(str(k)): v for k, v in self.inventory_by_product.items()}
 
         self._category_by_name = {category.category_name.casefold(): category for category in self.categories}
         self._product_category_keys = {(association.product_id, association.category_id) for association in self.product_categories}
@@ -595,7 +597,7 @@ if __name__ == "__main__":
                     entity_data[entity] = model.model_validate(data)
 
     generator = EventGenerator(
-        seed=1,
+        seed=42,
         customers=entity_data.get("customers", None),
         customer_addresses=entity_data.get("customer_addresses", None),
         products=entity_data.get("products", None),
@@ -605,7 +607,6 @@ if __name__ == "__main__":
         inventory_by_product=entity_data.get("inventory", None),
     )
 
-    print(generator.inventory_by_product)
     for _batch_number in range(1, 2):
         batch = generator.generate_batch(
             customer_count=1,
@@ -618,6 +619,7 @@ if __name__ == "__main__":
         #     print(generated_event.model_dump(mode="json"))
 
         state = generator.export_state()
+
         SYNTHETIC_DIMENSION_DATA_PATH.mkdir(exist_ok=True)
         for k in state.keys():
             with open(SYNTHETIC_DIMENSION_DATA_PATH / f"{k}.json", "w", encoding="utf-8") as file:

@@ -1,68 +1,13 @@
 [
     {
-        "address_id": "7e6f73f6-a49d-4bda-862a-29e3f33b5e05",
-        "customer_id": "ccfda856-5732-47aa-9aa4-ae80f91d901e",
-        "address_type": "BILLING",
-        "address_line1": "82\nGoel Circle",
-        "address_line2": null,
-        "city": "Rajkot",
-        "state": "Gujarat",
-        "postal_code": "302522",
-        "country": "India"
-    },
-    {
-        "address_id": "79db1089-27b0-4ecc-b1ef-70506a589d5e",
-        "customer_id": "dd61b1a9-adf4-4e53-bfac-1a95bd22ff15",
-        "address_type": "BILLING",
-        "address_line1": "35\nLoyal Street",
-        "address_line2": null,
-        "city": "Howrah",
-        "state": "West Bengal",
-        "postal_code": "448888",
-        "country": "India"
-    },
-    {
-        "address_id": "75ef69f4-e1b9-4b47-a507-8af2313e41e5",
-        "customer_id": "470ebdce-2a64-4db9-aa2a-98df401e24eb",
-        "address_type": "SHIPPING",
-        "address_line1": "H.No. 552, Bajwa Ganj",
-        "address_line2": null,
-        "city": "Chennai",
-        "state": "Tamil Nadu",
-        "postal_code": "110005",
-        "country": "India"
-    },
-    {
-        "address_id": "a952d83a-3606-4626-bfde-c26ea92993ab",
-        "customer_id": "5c2b58fe-67b9-45c0-a382-ee82b5a8f9dd",
-        "address_type": "OFFICE",
-        "address_line1": "151\nSem Nagar",
-        "address_line2": null,
-        "city": "Warangal",
-        "state": "Telangana",
-        "postal_code": "896785",
-        "country": "India"
-    },
-    {
-        "address_id": "211d35f3-07de-478f-b3cf-0b0feebe6fab",
-        "customer_id": "617012ad-2f6c-41a6-8396-adca8e61eeab",
+        "address_id": "7879d605-b866-4431-a788-748e890dea31",
+        "customer_id": "db17738a-b166-458f-b65b-c56b5059cd0f",
         "address_type": "HOME",
-        "address_line1": "95/46, Vora Road",
+        "address_line1": "72/69, Magar Circle",
         "address_line2": null,
-        "city": "Mangaluru",
-        "state": "Karnataka",
-        "postal_code": "206621",
-        "country": "India"
-    },
-    {
-        "address_id": "56cefd02-4e94-42b1-86d9-2dffc2dcdd0b",
-        "customer_id": "e2b9f326-5e75-4321-bc8b-58c60f9b7881",
-        "address_type": "HOME",
-        "address_line1": "92/17\nBahl Path",
-        "address_line2": null,
-        "city": "Kozhikode",
-        "state": "Kerala",
-        "postal_code": "954540",
+        "city": "Jodhpur",
+        "state": "Rajasthan",
+        "postal_code": "610902",
         "country": "India"
     }
 ]

@@ -1,9 +1,9 @@
 {
-    "6a4fa640-fa51-4d2c-8087-ae066bd89391": {
-        "inventory_id": "1e4aad10-8f1f-4d5d-8516-c556aca93e37",
-        "product_id": "6a4fa640-fa51-4d2c-8087-ae066bd89391",
-        "warehouse_id": "144e509a-4889-4660-8615-87b7776a94d5",
-        "available_quantity": 810,
+    "b9391475-5058-4c21-ab44-18021c79f191": {
+        "inventory_id": "06be2d2d-4509-44d0-bce4-5bd4634814e6",
+        "product_id": "b9391475-5058-4c21-ab44-18021c79f191",
+        "warehouse_id": "c174298f-8179-448e-ab6e-7157b8b3a271",
+        "available_quantity": 440,
         "reserved_quantity": 0
     }
 }

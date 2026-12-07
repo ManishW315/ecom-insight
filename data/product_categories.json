@@ -1,66 +1,6 @@
 [
     {
-        "product_id": "2c508566-4420-43d1-96b7-b4bbb5f7bdf6",
-        "category_id": "15b1401f-b722-485b-94b3-6a88a7a97316"
-    },
-    {
-        "product_id": "3c34f288-2e8d-4b7d-adbd-2722d5d0ef6e",
-        "category_id": "54196583-737e-4ce0-994f-4a6c7f6efd34"
-    },
-    {
-        "product_id": "2ed3ec22-4326-440b-b0ed-6b689db9bcd0",
-        "category_id": "8678bc9b-552f-4ccf-9cb1-1e07ed5cb927"
-    },
-    {
-        "product_id": "9810ea5f-7600-43e0-8c88-e82f84f2bcb8",
-        "category_id": "3f8e9513-445c-4420-925a-b514ee6c6d84"
-    },
-    {
-        "product_id": "6b713fa6-f8ae-4038-9511-1ecb4c8dbc65",
-        "category_id": "fbc61dfa-42aa-44fe-b3b1-36023967bd05"
-    },
-    {
-        "product_id": "f1f78476-cac3-4c3b-9d75-c25ecec78de7",
-        "category_id": "15b1401f-b722-485b-94b3-6a88a7a97316"
-    },
-    {
-        "product_id": "89d37270-721e-4114-801b-97bd51228069",
-        "category_id": "8678bc9b-552f-4ccf-9cb1-1e07ed5cb927"
-    },
-    {
-        "product_id": "3602cdde-28ff-4fc4-9413-1e9678e9f167",
-        "category_id": "8678bc9b-552f-4ccf-9cb1-1e07ed5cb927"
-    },
-    {
-        "product_id": "29d455c4-9ecc-4269-a98c-4654b84ad5cb",
-        "category_id": "fbc61dfa-42aa-44fe-b3b1-36023967bd05"
-    },
-    {
-        "product_id": "3a29acce-5225-4711-b838-6625375400dc",
-        "category_id": "15b1401f-b722-485b-94b3-6a88a7a97316"
-    },
-    {
-        "product_id": "fe995f14-d11a-4748-aa5f-57e61f0bc55c",
-        "category_id": "fbc61dfa-42aa-44fe-b3b1-36023967bd05"
-    },
-    {
-        "product_id": "78635bba-36c2-4872-8bbe-141e0dd937d8",
-        "category_id": "3f8e9513-445c-4420-925a-b514ee6c6d84"
-    },
-    {
-        "product_id": "46fe6294-775a-40d6-960a-4433d93a0c5c",
-        "category_id": "fbc61dfa-42aa-44fe-b3b1-36023967bd05"
-    },
-    {
-        "product_id": "f75e2847-c390-4b4e-a483-e55a929bb105",
-        "category_id": "8678bc9b-552f-4ccf-9cb1-1e07ed5cb927"
-    },
-    {
-        "product_id": "cc31aaf6-e2fa-44e1-9daa-c43aea783143",
-        "category_id": "54196583-737e-4ce0-994f-4a6c7f6efd34"
-    },
-    {
-        "product_id": "6a4fa640-fa51-4d2c-8087-ae066bd89391",
-        "category_id": "15b1401f-b722-485b-94b3-6a88a7a97316"
+        "product_id": "b9391475-5058-4c21-ab44-18021c79f191",
+        "category_id": "80e5ff9c-8aa7-4a79-ae9e-6f2b070aa3c1"
     }
 ]
