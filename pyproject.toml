@@ -43,6 +43,7 @@ python_files = ["test_*.py"]
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
+    "pyspark>=4.3.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
