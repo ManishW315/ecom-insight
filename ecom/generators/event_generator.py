@@ -577,7 +577,6 @@ class EventGenerator:
 
 # if __name__ == "__main__":
 #     entity_data = {}
-
 #     for entity, model in ENTITY_MODELS.items():
 #         SYNTHETIC_DIMENSION_DATA_PATH.mkdir(parents=True, exist_ok=True)
 #         file_path = SYNTHETIC_DIMENSION_DATA_PATH / f"{entity}.json"
