@@ -62,8 +62,7 @@ def load_generator_state() -> dict:
 
 def restore_generator_state(state: dict) -> dict:
     """
-    Convert JSON state from S3 into the Pydantic models
-    expected by EventGenerator.
+    Convert JSON state from S3 into the Pydantic models expected by EventGenerator.
     """
 
     restored_state = {}
