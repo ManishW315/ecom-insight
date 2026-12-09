@@ -21,7 +21,7 @@ class ProductGenerator:
 
     def generate_product(self) -> ProductPayload:
 
-        sku = self.fake.bothify("SKU-??#-??-####.upper()}")
+        sku = self.fake.bothify("SKU-??#-??-####")
         self.category_name = self.fake.random_element(list(PRODUCT_CATALOG))
         product_name = self.fake.random_element(PRODUCT_CATALOG[self.category_name])
         current_price = self.fake.pydecimal(
