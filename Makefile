@@ -7,7 +7,7 @@ else
     CLEAN = rm -rf .pytest_cache .ruff_cache dist build
 endif
 
-.PHONY: install format fix lint check test clean
+.PHONY: install format fix unsafe_fix lint check test clean
 
 # Install dependencies
 install:

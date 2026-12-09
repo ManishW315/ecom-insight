@@ -20,20 +20,6 @@ wheels = [
 ]
 
 [[package]]
-name = "aws-msk-iam-sasl-signer-python"
-version = "1.0.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "boto3" },
-    { name = "botocore" },
-    { name = "click" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/38/8b/9af0a7def4ba357afadc89c06019d3735944cb3d6065a455f41580ba7fd6/aws_msk_iam_sasl_signer_python-1.0.2.tar.gz", hash = "sha256:3432d88a7c6db4887ceb1130ebaed0113bfda48b79ea811537add5f1d25fa13f", size = 24034, upload-time = "2025-03-05T20:49:48.582Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/06/43/f3ffd79fc4941b8d610530d81e1f600cfa1b8651affc25cb929fd0f2f2c9/aws_msk_iam_sasl_signer_python-1.0.2-py2.py3-none-any.whl", hash = "sha256:310eb2db9ca0ff55ed06a24212739b87533e7f1cf6f34e43aabbd97a3b21290e", size = 13279, upload-time = "2025-03-05T20:49:46.611Z" },
-]
-
-[[package]]
 name = "boto3"
 version = "1.44.19"
 source = { registry = "https://pypi.org/simple" }
@@ -195,15 +181,6 @@ wheels = [
 ]
 
 [[package]]
-name = "click"
-version = "8.5.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz", hash = "sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4", size = 399151, upload-time = "2026-11-06T17:37:01.021Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl", hash = "sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37", size = 126163, upload-time = "2026-11-06T17:36:59.287Z" },
-]
-
-[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -273,7 +250,6 @@ name = "ecom-insight"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "aws-msk-iam-sasl-signer-python" },
     { name = "boto3" },
     { name = "confluent-kafka" },
     { name = "email-validator" },
@@ -297,7 +273,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aws-msk-iam-sasl-signer-python", specifier = ">=1.0.2" },
     { name = "boto3", specifier = ">=1.44.19" },
     { name = "confluent-kafka", specifier = ">=2.16.2" },
     { name = "email-validator", specifier = ">=2.4.0" },

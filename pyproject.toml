@@ -1,11 +1,10 @@
 [project]
 name = "ecom-insight"
 version = "0.1.0"
-description = "Add your description here"
+description = "Real-time e-commerce data platform using Kafka, AWS, PySpark, and Databricks"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "aws-msk-iam-sasl-signer-python>=1.0.2",
     "boto3>=1.44.19",
     "confluent-kafka>=2.16.2",
     "email-validator>=2.4.0",
@@ -25,6 +24,9 @@ target-version = "py312"
 exclude = [
     ".venv",
     "venv",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".git",
 ]
 
 [tool.ruff.lint]
