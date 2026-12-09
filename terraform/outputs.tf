@@ -32,3 +32,8 @@ output "scheduler_state" {
   description = "Current EventBridge Scheduler state"
   value       = aws_scheduler_schedule.event_generator.state
 }
+
+output "github_actions_deploy_role_arn" {
+  description = "IAM role assumed by GitHub Actions for deployment"
+  value       = aws_iam_role.github_actions_deploy.arn
+}

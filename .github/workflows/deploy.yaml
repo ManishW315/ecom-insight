@@ -1,0 +1,133 @@
+name: Deploy EcomInsight Lambda
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+  LAMBDA_FUNCTION: ecom-insight-event-generator
+
+jobs:
+  detect-changes:
+    name: Detect Container Changes
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    outputs:
+      container_changed: ${{ steps.changes.outputs.container_changed }}
+
+    steps:
+      - name: Checkout successful CI commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      
+      - name: Find previous successful CI run
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          PREVIOUS_SHA=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yaml/runs?branch=main&status=success&per_page=100" \
+            --jq ".workflow_runs[]
+              | select(.id < ${CURRENT_RUN_ID})
+              | .head_sha" \
+            | head -n 1)
+
+          echo "previous_sha=$PREVIOUS_SHA" >> "$GITHUB_OUTPUT"
+
+      
+      - name: Detect relevant file changes
+        id: changes
+        env:
+          CURRENT_SHA: ${{ github.event.workflow_run.head_sha }}
+          PREVIOUS_SHA: ${{ steps.previous.outputs.previous_sha }}
+        run: |
+          if [ -z "$PREVIOUS_SHA" ]; then
+            echo "No previous successful CI run found."
+            echo "Treating this as an initial deployment."
+            echo "container_changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Comparing $PREVIOUS_SHA..$CURRENT_SHA"
+
+          CHANGED_FILES=$(git diff --name-only "$PREVIOUS_SHA" "$CURRENT_SHA" -- \
+            ecom/ \
+            pyproject.toml \
+            README.md \
+            Dockerfile \
+            .dockerignore)
+
+          if [ -n "$CHANGED_FILES" ]; then
+            echo "Container-relevant changes detected:"
+            echo "$CHANGED_FILES"
+            echo "container_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No container-relevant changes detected."
+            echo "container_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    name: Build and Deploy Lambda
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.container_changed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout successful CI commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push Docker image
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          docker build \
+            --pull \
+            -t "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" \
+            .
+
+          docker push "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+
+      - name: Deploy image to Lambda
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          IMAGE_URI="$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+
+          aws lambda update-function-code \
+            --function-name "$LAMBDA_FUNCTION" \
+            --image-uri "$IMAGE_URI" \
+            --region "$AWS_REGION"
+
+          aws lambda wait function-updated \
+            --function-name "$LAMBDA_FUNCTION" \
+            --region "$AWS_REGION"
