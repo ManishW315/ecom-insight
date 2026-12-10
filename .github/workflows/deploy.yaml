@@ -66,7 +66,6 @@ jobs:
           CHANGED_FILES=$(git diff --name-only "$PREVIOUS_SHA" "$CURRENT_SHA" -- \
             ecom/ \
             pyproject.toml \
-            README.md \
             Dockerfile \
             .dockerignore)
 
