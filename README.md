@@ -1,4 +1,4 @@
-# EcomInsight — Real-Time E-Commerce Data Platform
+# EcomInsight - Real-Time E-Commerce Data Platform
 
 A cloud-native, event-driven data engineering platform that simulates an e-commerce business, streams transactional events through Apache Kafka, processes them using Databricks and Apache Spark, and delivers analytics through a medallion architecture.
 
