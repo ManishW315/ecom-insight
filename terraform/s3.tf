@@ -2,7 +2,7 @@ resource "aws_s3_bucket" "generator_state" {
   bucket = "ecom-insight-state-ap-south-1-dev"
 
   lifecycle {
-    prevent_destroy = true
+    prevent_destroy = false
   }
 }
 
